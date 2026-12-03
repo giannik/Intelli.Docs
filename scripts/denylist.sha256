@@ -1,0 +1,8 @@
+# SHA-256 of each denied term, lower-cased (NFC). Never write the terms themselves in this repository.
+# Add one: node scripts/check-public.mjs --hash "term"
+d340095e7a65b180029eef06b9c93fff4f1cde344b3b39e83032b6fb0c27353e
+1dff95276b42176ff3afe132cb0ca83d65d94a18fec7518048e625c46a839826
+c2bc128ff295874d1a1797cf94efa0446d2bf4a49382a18c9c6e981022035340
+7046ebeaf064a62b915a0a1d0f0598ffab6b7ac461e98b52a6c2f47e92b7587d
+10b826c8d4d1d8e4d69a145cd5927b79164f360fda69d0227cfda430935cb3e2
+979941f2bed7c8c233f7d4049d3e7922c06e38be381c72e34f492646aa2ad661

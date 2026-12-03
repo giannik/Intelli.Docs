@@ -1,0 +1,97 @@
+name: Deploy the site
+
+# Builds the site and publishes it on GitHub Pages, on every push to main. While the repository is private the deploy is skipped:
+# the site goes live only once the repository is public and Settings > Pages > Source is "GitHub Actions".
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    steps:
+      # With "Deploy from a branch" as the Pages source, GitHub runs its own branch build beside this one, and whichever finishes
+      # last is what the site serves. Refuse to deploy until the source is GitHub Actions.
+      - name: Require GitHub Actions as the Pages source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          build_type="$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq .build_type 2>/dev/null || echo none)"
+          if [ "$build_type" != "workflow" ]; then
+            echo "::error::Pages is '${build_type}'. Set Settings > Pages > Source to 'GitHub Actions', then run this workflow again."
+            exit 1
+          fi
+
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Nothing is published that the public check refuses (PUBLISHING.md).
+      - name: Check what the site publishes
+        run: npm run check:public
+
+      - name: Build the site
+        run: npm run build
+
+      - name: Stamp the build
+        run: echo "${GITHUB_SHA}" > build/build-id.txt
+
+      # GitHub Pages publishes only the artifact named "github-pages", the default name.
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: build
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
+
+      # deploy-pages reports success once Pages accepts the artifact. Check that the live site serves this build.
+      - name: Verify the live site serves this build
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          base="${PAGE_URL%/}"
+          for attempt in $(seq 1 30); do
+            served="$(curl -fsS "${base}/build-id.txt?nocache=${GITHUB_RUN_ID}-${attempt}" 2>/dev/null | tr -d '[:space:]' || true)"
+            status="$(curl -s -o /dev/null -w '%{http_code}' "${base}/?nocache=${GITHUB_RUN_ID}-${attempt}" || true)"
+            if [ "$served" = "$GITHUB_SHA" ] && [ "$status" = "200" ]; then
+              echo "${base} serves ${GITHUB_SHA}."
+              exit 0
+            fi
+            echo "Attempt ${attempt}: home page ${status:-none}, build-id '${served:-missing}'. Waiting..."
+            sleep 10
+          done
+          echo "::error::${base} is not serving ${GITHUB_SHA} five minutes after the deployment."
+          exit 1
