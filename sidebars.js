@@ -17,7 +17,7 @@ const sidebars = {
       type: 'category',
       label: 'Εργασίες πεδίου',
       collapsible: false,
-      items: ['field-service/user-guide'],
+      items: ['field-service/user-guide', 'field-service/technical-guide'],
     },
   ],
 };
