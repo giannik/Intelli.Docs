@@ -10,7 +10,8 @@ sync. `npm run check:public` enforces the parts a machine can check; the rest is
 | --- | --- |
 | `docs/accountants/user-guide.mdx` | `docs/modules/accountants/user-manual.md` |
 | `docs/accountants/technical-guide.mdx` | `docs/modules/accountants/technical-guide.md` (public edition, §3) |
-| `docs/field-service/user-guide.mdx` | `docs/modules/field-service/user-manual.md` (written chapters only) |
+| `docs/field-service/user-guide.mdx` | `docs/modules/field-service/user-manual.md` |
+| `docs/field-service/technical-guide.mdx` | `docs/modules/field-service/technical-guide.md` (public edition, §3) |
 
 Every translated page records, in its front matter, its `source` and the `source_commit` it was translated from.
 `node scripts/sync-status.mjs <clone of the module repository>` lists the source commits each page is behind.
