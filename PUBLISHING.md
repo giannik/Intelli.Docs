@@ -30,7 +30,8 @@ The source repository's docs belong to the people writing them. The sync only **
   English locale can share them.
 - **The user guide's appendix** (Greek → English labels) is generated from the source's appendix, not typed.
 - **Videos** are referenced by slug: `<Video slug="firm-morning" />`. A video shows only once `src/data/videos.json` has its YouTube
-  id, which is added only when the video is public or unlisted. Until then the page says the video is coming.
+  id, which is added only when the video is public or unlisted. Until then the page says the video is coming. The sync (§4) keeps
+  the titles and ids in step with the videos' own metadata, so a video made public shows on the site with the next sync.
 
 ## 3. What is never published
 
@@ -61,16 +62,17 @@ holds their SHA-256 hashes; the check hashes every word of every page and fails 
 
 ## 4. The sync
 
-The sync turns source changes into a pull request here; nothing reaches the site until a person merges it.
+The sync turns source changes into a pull request here; nothing reaches the site until a person merges it. It runs **every week**,
+as a Claude scheduled task, and on request. **[SYNC.md](SYNC.md)** is its runbook. In short:
 
-1. List what changed: `node scripts/sync-status.mjs <clone of the module repository>`.
-2. For each page behind: read the source diff (`git log -p <source_commit>..main -- <source>`), and make the same change in the
-   Greek page, following §2 and §3. Regenerate the appendix if the source's appendix changed. Set `source_commit` to the new
-   commit.
+1. `node scripts/sync-status.mjs <clone of the module repository>` lists the pages behind their source, the manuals not on the site
+   yet, and the videos whose title or visibility changed. Nothing listed: nothing to do.
+2. For each page behind: read the source diff, make the same change in the Greek page following §2 and §3, and set
+   `source_commit` to the new commit. `--write-videos` updates the videos from their metadata.
 3. `npm run check` (the public check, then a build that fails on a broken link or anchor).
-4. Open a pull request titled `Sync the manuals to <short sha>`, listing what changed per page and anything left out under §3. The
+4. A pull request titled `Sync the manuals to <short sha>`, listing what changed per page and anything left out under §3. The
    validate workflow runs the same checks. Merging to `main` publishes.
 
 **Why not a plain GitHub Action?** Copying the English sources here would publish the private record as it stands, and the Greek
-needs a translator's judgement as well as §3's. An agent with read access to both repositories does it, on request or on a
-schedule, and a person merges.
+needs a translator's judgement as well as §3's. An agent with read access to both repositories does it, on a schedule or on
+request, and a person merges.
