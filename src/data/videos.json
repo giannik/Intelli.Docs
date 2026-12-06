@@ -1,8 +1,8 @@
 {
   "_comment": "One entry per video slug, as in the module repo's video catalogue. Fill youtubeId only once the video is public or unlisted on YouTube; until then the page says the video is coming.",
   "firm-console-overview": {"title": "Η κονσόλα του λογιστικού γραφείου σε πέντε λεπτά", "youtubeId": null},
-  "firm-efka-sick-leave": {"title": "Άδειες ασθενείας από τον e-ΕΦΚΑ, κάθε πρωί", "youtubeId": null},
-  "firm-vat-deadline": {"title": "Μια προθεσμία ΦΠΑ από την αρχή ως το τέλος", "youtubeId": null},
+  "firm-efka-sick-leave": {"title": "Άδειες ασθενείας από τον e-ΕΦΚΑ, κάθε πρωί, για όλους τους εργοδότες σας", "youtubeId": null},
+  "firm-vat-deadline": {"title": "Μια προθεσμία ΦΠΑ από την αρχή ως το τέλος, για όλους τους πελάτες σας", "youtubeId": null},
   "firm-getting-started": {"title": "Ξεκινώντας: το γραφείο σας στην πλατφόρμα", "youtubeId": null},
   "firm-morning": {"title": "Το πρωινό σας στην κονσόλα του λογιστικού γραφείου", "youtubeId": null},
   "firm-client-mydata": {"title": "Τα έγγραφα ενός πελάτη και τα στοιχεία ΦΠΑ", "youtubeId": null},

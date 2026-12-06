@@ -32,7 +32,7 @@ if (process.argv[2] === '--hash') {
 const SITE_PATHS = ['docs', 'src', 'static', 'i18n', 'docusaurus.config.js', 'sidebars.js'];
 // The repository's own files, public too: personal data, credentials and the denylist apply; they may name the private
 // sources, since they explain how the site is made.
-const REPO_PATHS = ['README.md', 'PUBLISHING.md', 'scripts', '.github'];
+const REPO_PATHS = ['README.md', 'PUBLISHING.md', 'SYNC.md', 'scripts', '.github'];
 
 const TEXT = /\.(md|mdx|js|jsx|mjs|ts|tsx|json|css|scss|ya?ml|txt|svg|html)$/i;
 
@@ -56,6 +56,10 @@ const SHARED_RULES = [
   ['a credential', /\b(?:api[_-]?key|secret|token|password|passwd|κωδικός)\s*[:=]\s*(?:["'][^\s"']{8,}["']|[A-Za-z0-9+/=_-]{16,})/i],
   ['a private key', /-----BEGIN [A-Z ]*PRIVATE KEY-----/],
 ];
+
+// A page's `source_commit` is a 40-character commit hash, whose digits can look like an ΑΦΜ or a phone number. That one line,
+// exactly that shape, skips the rules; the denylist still applies.
+const SOURCE_COMMIT = /^source_commit:\s*['"]?[0-9a-f]{40}['"]?\s*$/;
 
 // The denylist is a list of hashes, and this script holds the patterns themselves.
 const SKIP_FILES = new Set([join('scripts', 'denylist.sha256'), join('scripts', 'check-public.mjs')]);
@@ -106,7 +110,7 @@ function scan(paths, rules) {
     }
     const lines = readFileSync(file, 'utf8').split(/\r?\n/);
     lines.forEach((line, index) => {
-      for (const [what, pattern] of rules) {
+      for (const [what, pattern] of SOURCE_COMMIT.test(line) ? [] : rules) {
         const match = pattern.exec(line);
         if (match) {
           problems.push(`${rel.split(sep).join('/')}:${index + 1}: ${what}: "${match[0]}"`);

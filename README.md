@@ -11,7 +11,8 @@ modules publish theirs.
 | Εργασίες πεδίου (Field Service) | [docs/field-service/user-guide.mdx](docs/field-service/user-guide.mdx) | later |
 
 The manuals are written in English in a private repository and translated here. **[PUBLISHING.md](PUBLISHING.md)** says what is
-published, what never is, and how a change in the source becomes a pull request here.
+published, what never is, and how a change in the source becomes a pull request here. **[SYNC.md](SYNC.md)** is the runbook of the
+weekly sync that does it.
 
 ## Run it locally
 
@@ -33,7 +34,7 @@ src/components/Video/     <Video slug="…" />, usable in any page
 i18n/el/code.json         the theme's own words in Greek (Docusaurus ships no Greek)
 scripts/check-public.mjs  the guard that fails the build on anything private (PUBLISHING.md §3)
 scripts/denylist.sha256   hashes of private names the guard refuses
-scripts/sync-status.mjs   which pages are behind their source
+scripts/sync-status.mjs   what the site is behind on: pages, new manuals, videos (SYNC.md)
 .github/workflows/        validate.yml (every branch and pull request), deploy.yml (main → GitHub Pages)
 ```
 
