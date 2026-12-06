@@ -32,6 +32,11 @@ The source repository's docs belong to the people writing them. The sync only **
 - **Videos** are referenced by slug: `<Video slug="firm-morning" />`. A video shows only once `src/data/videos.json` has its YouTube
   id, which is added only when the video is public or unlisted. Until then the page says the video is coming. The sync (§4) keeps
   the titles and ids in step with the videos' own metadata, so a video made public shows on the site with the next sync.
+- **Each shown video has its own page**, `docs/<module>/videos/<slug>.mdx`, with its chapters and the narration as a transcript,
+  so the site's search finds what a video says; each embed lists the video's chapters and links to that page. These pages, the
+  modules' video libraries and `src/data/video-chapters.json` are **generated** by `scripts/video-pages.mjs` from the videos'
+  metadata and captions: never edit them by hand. A transcript is the video's own narration, already public on YouTube; the
+  public check still reads it.
 
 ## 3. What is never published
 

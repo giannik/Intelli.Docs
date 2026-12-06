@@ -29,12 +29,15 @@ npm run serve          # serve the build, with search
 
 ```
 docs/<module>/            the pages, one sidebar per module (sidebars.js)
+docs/<module>/videos/     generated: a page per shown video (chapters, transcript) and the module's video library
 src/data/videos.json      every video slug, its Greek title and, once public, its YouTube id
+src/data/video-chapters.json  generated: each shown video's chapters and page, listed under its embeds
 src/components/Video/     <Video slug="…" />, usable in any page
 i18n/el/code.json         the theme's own words in Greek (Docusaurus ships no Greek)
 scripts/check-public.mjs  the guard that fails the build on anything private (PUBLISHING.md §3)
 scripts/denylist.sha256   hashes of private names the guard refuses
 scripts/sync-status.mjs   what the site is behind on: pages, new manuals, videos (SYNC.md)
+scripts/video-pages.mjs   writes the video pages and video-chapters.json from the videos' metadata and captions (SYNC.md §5)
 .github/workflows/        validate.yml (every branch and pull request), deploy.yml (main → GitHub Pages)
 ```
 

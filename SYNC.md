@@ -38,7 +38,9 @@ node scripts/sync-status.mjs <module repository clone>
 ```
 
 It lists the pages behind their source (with the source commits since), the manuals that no page publishes yet, and the videos
-whose title or visibility changed. Exit code 0 means the site is up to date: **stop here**.
+whose title or visibility changed. Exit code 0 means the pages and the video list are up to date; a re-recorded video's captions
+can still have changed, so run `node scripts/video-pages.mjs <module repository clone>` (step 5) too. If that changes nothing
+either (`git status` is clean), the site is up to date: **stop here**.
 
 ### 3. The pages
 
@@ -73,6 +75,24 @@ It updates `src/data/videos.json` from each video's metadata: the Greek title, a
 public or unlisted**. A video made private again loses its id, and its page goes back to saying the video is coming. A new video
 slug that no page shows yet: the pull request names the chapter it belongs to (the video's metadata says which manual sections),
 and the page gets its `<Video slug="…" />` there.
+
+Then the video pages, every run:
+
+```bash
+node scripts/video-pages.mjs <module repository clone>
+```
+
+It rewrites, for every video the site shows (public or unlisted), its page `docs/<module>/videos/<slug>.mdx` (summary, embed,
+the guide chapters it belongs to, the narration as a transcript under one heading per chapter, from the video's captions), each
+module's video library (`docs/<module>/videos/index.mdx`), and `src/data/video-chapters.json` (the chapters each embed lists). It
+removes the pages of videos the site no longer shows. With no change to the videos it changes nothing, and with no video shown
+there are no video pages at all. **The files are generated: never edit them.** Say in the pull request which video pages were
+added, changed or removed.
+
+If it fails, or `npm run check` (step 6) flags a generated video page, do **not** edit the page and do not weaken the check:
+restore the generated files (`git checkout -- docs/*/videos src/data/video-chapters.json`, and delete any new
+`docs/<module>/videos/` folder), finish the rest of the sync without them, and say in the pull request which video and which rule,
+so a person fixes the video's captions or metadata in the module repository.
 
 ### 6. Check
 
